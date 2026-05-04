@@ -1,0 +1,68 @@
+<!-- Nombre completo: David Camilo García Ramos -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Aspirantes - Ramos</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container" style="max-width: 800px;">
+        <h2>Aspirantes Registrados</h2>
+        
+        <h:dataTable value="#{aspiranteBean.listaAspirantes}" var="a">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{a.identificacion}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Nombres</f:facet>
+                #{a.nombre}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Apellidos</f:facet>
+                #{a.apellido}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Correo</f:facet>
+                #{a.correo}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Teléfono</f:facet>
+                #{a.telefono}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Programa</f:facet>
+                #{a.programa.nombre}
+            </h:column>
+        </h:dataTable>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <h:link value="Registrar otro" outcome="index" />
+        </div>
+
+        <footer>
+            <p><strong>David Camilo García Ramos</strong></p>
+            <p>Programación Web - U. Distrital</p>
+            <p>2026</p>
+        </footer>
+    </div>
+</h:body>
+</html>

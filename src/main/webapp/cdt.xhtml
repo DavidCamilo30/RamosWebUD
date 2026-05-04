@@ -1,0 +1,75 @@
+<!-- Nombre completo: David Camilo García Ramos -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Calculadora de CDT</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+</h:head>
+<h:body>
+    <div class="container">
+        <h2>Simulador de CDT</h2>
+        
+        <h:form id="formCdt">
+            <div class="form-group">
+                <h:outputLabel for="inversion" value="Monto de Inversión:" />
+                <h:inputText id="inversion" value="#{cdt.inversion}" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="interes" value="Interés (%):" />
+                <h:inputText id="interes" value="#{cdt.interes}" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="plazo" value="Plazo (días):" />
+                <h:inputText id="plazo" value="#{cdt.plazo}" />
+            </div>
+
+            <div style="text-align: center;">
+                <h:commandButton value="Calcular" action="#{cdt.calcular}" class="btn">
+                    <f:ajax execute="@form" render="resultados" />
+                </h:commandButton>
+            </div>
+        </h:form>
+
+        <h:panelGroup id="resultados" layout="block" style="margin-top: 20px;">
+            <h:panelGroup rendered="#{cdt.ganancia > 0}" layout="block">
+                <div style="border: 1px solid green; padding: 10px;">
+                    <h3>Resultados:</h3>
+                    <p>Ganancia Bruta: 
+                        <h:outputText value="#{cdt.ganancia}">
+                            <f:convertNumber type="currency" currencySymbol="$" />
+                        </h:outputText>
+                    </p>
+                    <p>Impuesto (4%): 
+                        <h:outputText value="#{cdt.impuesto}">
+                            <f:convertNumber type="currency" currencySymbol="$" />
+                        </h:outputText>
+                    </p>
+                    <p><strong>Ganancia Neta:</strong> 
+                        <h:outputText value="#{cdt.gananciaNeta}">
+                            <f:convertNumber type="currency" currencySymbol="$" />
+                        </h:outputText>
+                    </p>
+                    <p><strong>Monto Total:</strong> 
+                        <h:outputText value="#{cdt.valorFinal}">
+                            <f:convertNumber type="currency" currencySymbol="$" />
+                        </h:outputText>
+                    </p>
+                </div>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <footer>
+            <div style="margin-bottom: 10px;">
+                <a href="index.xhtml">Volver al Registro</a>
+            </div>
+            <p><strong>Alumno:</strong> David Camilo García Ramos</p>
+            <p>Programación Web - 2026</p>
+        </footer>
+    </div>
+</h:body>
+</html>
